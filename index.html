@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d9488">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ClinicCare">
+    <title>ClinicCare | Smart Clinic Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+
+    <style>
+        /* Additional Enhanced Styles */
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 28px;
+            padding: 50px 40px;
+            margin-bottom: 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            opacity: 0.9;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0d9488;
+        }
+        .hero-stat .label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        .hero-image img {
+            width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.3);
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title i {
+            color: #0d9488;
+            font-size: 1.8rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #eef2ff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #0d9488;
+        }
+        .service-icon {
+            width: 75px;
+            height: 75px;
+            background: #e6f7f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .service-icon i {
+            font-size: 2.2rem;
+            color: #0d9488;
+        }
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+        .service-card p {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        .about-section {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .about-content {
+            flex: 1;
+        }
+        .about-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+        .about-content p {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        .about-image img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .doctors-showcase {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        .doctor-card {
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 20px;
+            background: white;
+            transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .doctor-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #0d9488;
+        }
+        .doctor-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #0f172a;
+        }
+        .doctor-card p {
+            font-size: 0.85rem;
+            color: #0d9488;
+            font-weight: 500;
+        }
+        .doctor-card .exp {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 5px;
+        }
+        .testimonial-section {
+            background: linear-gradient(135deg, #e6f7f5 0%, #f0fdfa 100%);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .testimonial-card .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+        .testimonial-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .testimonial-author h5 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+        .testimonial-author span {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        .why-choose-us {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .why-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #eef2ff;
+            transition: 0.3s;
+        }
+        .why-card:hover {
+            border-color: #0d9488;
+        }
+        .why-card i {
+            font-size: 2.5rem;
+            color: #0d9488;
+            margin-bottom: 15px;
+        }
+        .why-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .why-card p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        .newsletter-section {
+            background: #0f172a;
+            border-radius: 24px;
+            padding: 50px 40px;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .newsletter-section h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        .newsletter-box {
+            display: flex;
+            max-width: 500px;
+            margin: 25px auto 0;
+            gap: 10px;
+        }
+        .newsletter-box input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 40px;
+            outline: none;
+            font-size: 1rem;
+        }
+        .newsletter-box button {
+            background: #0d9488;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .newsletter-box button:hover {
+            background: #0f766e;
+        }
+        .counter-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .counter-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .counter-card .counter-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0d9488;
+        }
+        .counter-card p {
+            color: #64748b;
+            margin-top: 5px;
+        }
+        @media (max-width: 768px) {
+            .hero-section { flex-direction: column; text-align: center; }
+            .hero-stats { justify-content: center; }
+            .about-section { flex-direction: column; text-align: center; }
+            .newsletter-box { flex-direction: column; }
+            .section-title { font-size: 1.4rem; }
+        }
+        /* Chat widget styles */
+        .chat-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 380px;
+            height: 550px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0);
+            opacity: 0;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            z-index: 1200;
+            border: 1px solid #e2e8f0;
+        }
+        .chat-widget.open {
+            transform: scale(1);
+            opacity: 1;
+        }
+        .chat-header {
+            background: #0f172a;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chat-close-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .chat-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8fafc;
+        }
+        .chat-message {
+            display: flex;
+        }
+        .user-message { justify-content: flex-end; }
+        .bot-message { justify-content: flex-start; }
+        .message-bubble {
+            max-width: 80%;
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        .user-message .message-bubble {
+            background: #0d9488;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .bot-message .message-bubble {
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            border-bottom-left-radius: 4px;
+        }
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 18px;
+            width: 60px;
+        }
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: #94a3b8;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-8px); opacity: 1; }
+        }
+        .chat-footer {
+            display: flex;
+            padding: 12px;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+            gap: 8px;
+        }
+        .chat-footer input {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            padding: 10px 16px;
+            outline: none;
+            font-size: 0.85rem;
+        }
+        .chat-footer button {
+            background: #0d9488;
+            border: none;
+            width: 42px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+        }
+        .chat-toggle-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0d9488;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(13,148,136,0.4);
+            z-index: 1100;
+        }
+        .chat-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            font-size: 0.7rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand"><i class="fas fa-hospital-user"></i><span>ClinicCare</span></div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item active"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+            <a href="dashboard.php" class="nav-item"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+            <a href="doctors.php" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors</span></a>
+            <a href="patients.php" class="nav-item"><i class="fas fa-users"></i><span>Patients</span></a>
+            <a href="appointments.php" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="prescriptions.php" class="nav-item"><i class="fas fa-prescription-bottle"></i><span>Prescriptions</span></a>
+            <a href="support.php" class="nav-item"><i class="fas fa-headset"></i><span>Support</span></a>
+            <div style="height: 1px; background: #334155; margin: 10px 20px;"></div>
+            <a href="advanced_dashboard.php" class="nav-item">
+            <i class="fas fa-chart-line"></i><span>📊 Advanced Analytics</span>
+            </a>
+            <a href="symptom_checker.php" class="nav-item">
+            <i class="fas fa-robot"></i><span>🤖 AI Symptom Checker</span>
+            </a>
+            <a href="view_messages.php" class="nav-item">
+            <i class="fas fa-envelope"></i><span>📬 Contact Messages</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="login.php"><i class="fas fa-sign-out-alt"></i><span>Login</span></a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i> Menu</button>
+            <div class="header-title">
+                <h1>Welcome to ClinicCare</h1>
+                <p>Your trusted healthcare partner</p>
+            </div>
+            <div class="header-actions">
+                <div class="notification-bell"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+                <div class="user-avatar"><img src="https://ui-avatars.com/api/?background=0D9488&color=fff&name=Dr+S" alt="avatar"></div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Your Health, <br>Our Priority ❤️</h1>
+                <p>Providing compassionate, comprehensive healthcare services with state-of-the-art facilities and expert doctors. We're here to take care of you and your family.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat"><div class="number">12+</div><div class="label">Expert Doctors</div></div>
+                    <div class="hero-stat"><div class="number">248+</div><div class="label">Happy Patients</div></div>
+                    <div class="hero-stat"><div class="number">24/7</div><div class="label">Emergency Support</div></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=350&h=350&fit=crop" alt="Doctor">
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="section-title">
+            <i class="fas fa-heartbeat"></i>
+            <h2>Our Premium Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+                <h3>Expert Doctors</h3>
+                <p>12+ specialist doctors across 10+ departments with years of experience</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3>Easy Booking</h3>
+                <p>Book appointments online 24/7 with just a few clicks</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-flask"></i></div>
+                <h3>Modern Lab</h3>
+                <p>In-house pathology & diagnostic center with latest equipment</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-ambulance"></i></div>
+                <h3>24/7 Emergency</h3>
+                <p>Round-the-clock emergency services with rapid response</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-prescription-bottle"></i></div>
+                <h3>Pharmacy</h3>
+                <p>On-site pharmacy with genuine medicines available 24/7</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Health Checkups</h3>
+                <p>Regular health checkup packages at affordable rates</p>
+            </div>
+        </div>
+
+        <!-- Counter Section -->
+        <div class="counter-section">
+            <div class="counter-card">
+                <div class="counter-number">5000+</div>
+                <p>Happy Patients</p>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number">1500+</div>
+                <p>Surgery Done</p>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number">98%</div>
+                <p>Satisfaction Rate</p>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number">20+</div>
+                <p>Years Experience</p>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="about-section">
+            <div class="about-content">
+                <h2>About ClinicCare</h2>
+                <p>Founded in 2015, ClinicCare has been at the forefront of providing quality healthcare services. Our mission is to deliver compassionate, accessible, and high-quality medical care to every patient.</p>
+                <p>With state-of-the-art infrastructure, modern medical equipment, and a team of dedicated professionals, we ensure that you receive the best possible treatment.</p>
+                <p><strong>🏆 Awarded "Best Multi-Speciality Clinic 2024"</strong></p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=400&h=300&fit=crop" alt="Clinic">
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-user-md"></i></div><div class="stat-info"><h3>12</h3><p>Doctors</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-procedures"></i></div><div class="stat-info"><h3>248</h3><p>Patients</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><h3>34</h3><p>Today's Appointments</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-simple"></i></div><div class="stat-info"><h3>89%</h3><p>Satisfaction</p></div></div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div class="section-title">
+            <i class="fas fa-star"></i>
+            <h2>Why Choose Us?</h2>
+        </div>
+        <div class="why-choose-us">
+            <div class="why-card">
+                <i class="fas fa-user-md"></i>
+                <h3>Expert Doctors</h3>
+                <p>Highly qualified and experienced medical professionals</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-microscope"></i>
+                <h3>Advanced Technology</h3>
+                <p>Latest medical equipment and diagnostic tools</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-clock"></i>
+                <h3>24/7 Service</h3>
+                <p>Emergency services available round the clock</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Compassionate Care</h3>
+                <p>Patient-first approach with personalized attention</p>
+            </div>
+        </div>
+
+        <!-- Doctors Showcase -->
+        <div class="doctors-showcase">
+            <div class="section-title">
+                <i class="fas fa-user-md"></i>
+                <h2>Our Expert Doctors</h2>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Doctor">
+                    <h4>Dr. John Carter</h4>
+                    <p>Cardiology</p>
+                    <div class="exp">12 years experience</div>
+                </div>
+                <div class="doctor-card">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Doctor">
+                    <h4>Dr. Sophia Adams</h4>
+                    <p>Pediatrics</p>
+                    <div class="exp">8 years experience</div>
+                </div>
+                <div class="doctor-card">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Doctor">
+                    <h4>Dr. James Wilson</h4>
+                    <p>Orthopedics</p>
+                    <div class="exp">10 years experience</div>
+                </div>
+                <div class="doctor-card">
+                    <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Doctor">
+                    <h4>Dr. Emily Brown</h4>
+                    <p>Neurology</p>
+                    <div class="exp">6 years experience</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Appointments -->
+        <div class="card">
+            <div class="card-header"><h3><i class="fas fa-clock"></i> Recent Appointments</h3><a href="appointments.php" class="btn-link">View all</a></div>
+            <div class="card-body table-responsive">
+                <table class="data-table">
+                    <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Emily Clarke</td><td>Dr. John Carter</td><td>2025-04-15</td><td><span class="status confirmed">Confirmed</span></td></tr>
+                        <tr>。<td>Michael Lee</td><td>Dr. Sophia Adams</td><td>2025-04-15</td><td><span class="status pending">Pending</span></td></tr>
+                        <tr>。<td>Olivia Martinez</td><td>Dr. James Wilson</td><td>2025-04-16</td><td><span class="status completed">Completed</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="testimonial-section">
+            <div class="section-title">
+                <i class="fas fa-star"></i>
+                <h2>What Our Patients Say</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Excellent care and professional staff. Dr. John Carter saved my father's life. Highly recommended! The facility is very clean and modern."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Patient">
+                        <div><h5>Rahul Sharma</h5><span>Cardiology Patient</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Very clean facility, modern equipment, and Dr. Sophia is amazing with my kids. Best clinic in town! The staff is very friendly."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Patient">
+                        <div><h5>Priya Patel</h5><span>Pediatrics Patient</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Fast appointment booking, minimal wait time, and very friendly staff. The doctors take time to explain everything clearly. 5 stars!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="Patient">
+                        <div><h5>Amit Kumar</h5><span>Orthopedics Patient</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="two-col-grid">
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-stethoscope"></i> Quick Actions</h3></div>
+                <div class="card-body">
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="alert('New appointment booking (demo)')"><i class="fas fa-plus"></i> Book Appointment</button>
+                        <button class="btn-outline" onclick="alert('Add new patient demo')"><i class="fas fa-user-plus"></i> Add Patient</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-chart-pie"></i> Clinic Overview</h3></div>
+                <div class="card-body">
+                    <p>Appointments this week: <strong>112</strong> | Revenue: <strong>$8,450</strong></p>
+                    <div class="progress-bar"><div style="width:68%; background:#0D9488; height:8px; border-radius:10px;"></div></div>
+                    <p style="margin-top:8px">Occupancy rate 68%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Section -->
+        <div class="newsletter-section">
+            <h3>📧 Subscribe to Our Newsletter</h3>
+            <p>Get health tips, clinic updates, and special offers directly in your inbox</p>
+            <div class="newsletter-box">
+                <input type="email" placeholder="Enter your email address" id="newsletterEmail">
+                <button onclick="alert('✅ Thanks for subscribing! You will receive health updates.')">Subscribe</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chat Widget -->
+    <div id="chatbotWidget" class="chat-widget">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <i class="fas fa-robot"></i>
+                <span>ClinicAI Assistant</span>
+            </div>
+            <button id="closeChatBtn" class="chat-close-btn"><i class="fas fa-times"></i> Close</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot-message">
+                <div class="message-bubble">👋 Hello! I'm ClinicAI. Ask me anything about appointments, doctors, or clinic services!</div>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off">
+            <button id="sendChatBtn"><i class="fas fa-paper-plane"></i> Send</button>
+        </div>
+    </div>
+    <div id="chatToggleBtn" class="chat-toggle-btn">
+        <i class="fas fa-comment-dots"></i>
+        <span class="chat-badge">1</span>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendChatBtn');
+    const chatWidget = document.getElementById('chatbotWidget');
+    const toggleBtn = document.getElementById('chatToggleBtn');
+    const closeBtn = document.getElementById('closeChatBtn');
+
+    function addMessage(text, isUser) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = isUser ? 'chat-message user-message' : 'chat-message bot-message';
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        bubble.innerText = text;
+        msgDiv.appendChild(bubble);
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function showTyping() {
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'chat-message bot-message';
+        typingDiv.id = 'typingIndicator';
+        typingDiv.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+        chatBody.appendChild(typingDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function hideTyping() {
+        const typing = document.getElementById('typingIndicator');
+        if (typing) typing.remove();
+    }
+
+    function getSmartReply(msg) {
+        const m = msg.toLowerCase();
+        if(m.match(/hello|hi|hey/)) return "👋 Hello! How can I help you today? You can ask about appointments, doctors, or clinic timings.";
+        if(m.match(/appointment|book/)) return "📅 To book an appointment, go to Appointments page or click the Book Appointment button. Need help with anything specific?";
+        if(m.match(/doctor/)) return "👨‍⚕️ We have 12 specialist doctors in Cardiology, Pediatrics, Orthopedics, Neurology, Dermatology, and more! Which specialty are you looking for?";
+        if(m.match(/timing|hour|open|close/)) return "🕐 Clinic hours: Monday to Saturday 9:00 AM to 8:00 PM. Sunday closed for regular appointments. Emergency services available 24/7!";
+        if(m.match(/emergency|urgent/)) return "🚨 Emergency: Call 911 for life-threatening emergencies. Our 24/7 helpline: +1 (555) 123-4567. Ambulance service available.";
+        if(m.match(/price|cost|fee|payment/)) return "💰 Consultation fee: $150. We accept most major insurance plans. Copay with insurance: $25. For detailed pricing, please call our billing department.";
+        if(m.match(/thank|thanks/)) return "😊 You're welcome! Is there anything else I can help you with?";
+        if(m.match(/bye|goodbye/)) return "👋 Goodbye! Take care and stay healthy. Visit us again if you need any assistance!";
+        return "🤔 I'm here to help! Try asking about:\n• Appointments booking\n• Doctors & Specialties\n• Clinic hours\n• Emergency services\n• Fees & Insurance";
+    }
+
+    function sendMessage() {
+        let text = chatInput.value.trim();
+        if (text === "") return;
+        addMessage(text, true);
+        chatInput.value = "";
+        showTyping();
+        setTimeout(() => {
+            hideTyping();
+            addMessage(getSmartReply(text), false);
+        }, 500);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+    toggleBtn.addEventListener('click', () => { chatWidget.classList.add('open'); toggleBtn.style.display = 'none'; });
+    closeBtn.addEventListener('click', () => { chatWidget.classList.remove('open'); toggleBtn.style.display = 'flex'; });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener('click', () => {
+            if (window.innerWidth <= 992) {
+                sidebar.style.transform = sidebar.style.transform === 'translateX(0px)' ? 'translateX(-100%)' : 'translateX(0px)';
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>
